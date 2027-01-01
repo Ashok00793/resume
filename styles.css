@@ -3094,7 +3094,6 @@ ul { list-style: none; }
   .hero__desc { width: 100%; overflow-wrap: anywhere; }
   .hero__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 430px); margin-inline: auto; }
   .hero__actions .btn { width: 100%; }
-  .hero__actions .btn--primary { grid-column: 1 / -1; }
 
   .section { padding: 2.5rem 0; }
   .section__header { max-width: 100%; }
@@ -3157,7 +3156,6 @@ ul { list-style: none; }
   .hero__stat-value { font-size: 1.65rem; }
   .hero__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
   .hero__actions .btn { width: 100%; padding-inline: 0.7rem; }
-  .hero__actions .btn--primary { grid-column: 1 / -1; }
   .section__header { margin-bottom: 1.25rem; }
   .research-card { padding: 1.5rem 1.35rem 1.25rem; }
   .pub-card { padding: 1.2rem; }

@@ -1515,11 +1515,6 @@
     var actions = ce('div', { className: 'patent-card__actions' }, [
       ce('button', {
         type: 'button',
-        className: 'patent-card__btn',
-        onClick: function () { copyText(patent.applicationNo, 'Patent application number copied'); }
-      }, ['Copy Application No.']),
-      ce('button', {
-        type: 'button',
         className: 'patent-card__btn patent-card__btn--primary',
         onClick: function () { jumpToPublications('Cobalt', 'published'); }
       }, ['View related cobalt papers →'])
@@ -1734,16 +1729,7 @@
       { group: 'Sections', title: 'Professional & Academic Journey', subtitle: 'SR University, AMET, UNIST, NTU, University of Ulsan', keywords: 'experience journey career teaching education', action: function () { scrollToSection('experience'); } },
       { group: 'Sections', title: 'Technical Skills Atlas', subtitle: 'Molecular, nanomaterials, analytical instruments, software', keywords: 'skills techniques laboratory bioinformatics python', action: function () { scrollToSection('skills'); } },
       { group: 'Sections', title: 'Awards, Patent & Scholarly Output', subtitle: '3 awards, 1 patent, 11 proceedings, 3 chapters, 4 projects', keywords: 'awards patent conference chapters projects scholarly', action: function () { scrollToSection('scholarly'); } },
-      { group: 'Sections', title: 'Contact & Collaboration Builder', subtitle: 'Email, ORCID, Scopus, LinkedIn, CV download, inquiry composer', keywords: 'contact email reach collaboration inquiry', action: function () { scrollToSection('contact'); } },
-      { group: 'Actions', title: 'Download Updated CV (PDF)', subtitle: 'CV ASHOKKUMAR KUMARAVEL.pdf (Updated Jan 2027)', keywords: 'download cv resume pdf curriculum vitae', action: function () {
-        var a = document.createElement('a');
-        a.href = 'CV%20ASHOKKUMAR%20KUMARAVEL.pdf';
-        a.download = 'CV ASHOKKUMAR KUMARAVEL.pdf';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        showToast('Downloading updated CV...');
-      } },
+      { group: 'Sections', title: 'Contact & Collaboration Builder', subtitle: 'Email, ORCID, Scopus, LinkedIn, inquiry composer', keywords: 'contact email reach collaboration inquiry', action: function () { scrollToSection('contact'); } },
       { group: 'Actions', title: 'View Under Review Manuscripts (8)', subtitle: 'Coordination Chemistry Reviews, Journal of Clinical Lipidology, ACS Synth Biol...', keywords: 'under review submitted manuscripts', action: function () { jumpToPublications('', 'under-review'); } },
       { group: 'Actions', title: 'Copy Scholar Profile Summary', subtitle: '202 citations · h-index 8 · i10-index 6', keywords: 'copy scholar summary metrics', action: function () { copyProfileSummary(D.scholarSnapshot, document.getElementById('impact-copy-status')); } },
       { group: 'Actions', title: 'Toggle Light / Dark Theme', subtitle: 'Switch portfolio appearance', keywords: 'theme dark light mode', action: function () { var t = document.getElementById('theme-toggle'); if (t) t.click(); } },
@@ -1893,7 +1879,7 @@
     if (!bubble || !panel) return;
 
     var open = false;
-    var initialGreeting = 'Hello! I\'m Dr. Ashokkumar\'s research assistant. Ask me about his publications, under-review manuscripts, research focus, skills, awards, or download his CV.';
+    var initialGreeting = 'Hello! I\'m Dr. Ashokkumar\'s research assistant. Ask me about his publications, under-review manuscripts, research focus, skills, awards, or contact details.';
 
     function toggleChat(forceState) {
       open = typeof forceState === 'boolean' ? forceState : !open;
@@ -1920,15 +1906,8 @@
       // Direct actions/queries
       if (ql.indexOf('download cv') !== -1 || ql === 'cv' || ql.indexOf('curriculum vitae') !== -1 || ql.indexOf('resume') !== -1) {
         return {
-          text: 'You can download Dr. Ashokkumar\'s updated CV (PDF, verified 1 Jan 2027) directly from this site.',
-          actions: [{ label: 'Download CV', primary: true, fn: function () {
-            var a = document.createElement('a');
-            a.href = 'CV%20ASHOKKUMAR%20KUMARAVEL.pdf';
-            a.download = 'CV ASHOKKUMAR KUMARAVEL.pdf';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-          } }]
+          text: 'Dr. Ashokkumar\'s CV is not available for direct download from the website. For a copy or additional details, please reach out via email at bioashok00793@gmail.com or connect on LinkedIn.',
+          actions: [{ label: 'Open Contact Section', primary: true, fn: function () { toggleChat(false); scrollToSection('contact'); } }]
         };
       }
 
@@ -1994,17 +1973,12 @@
         var actions = [];
         if (/under review/i.test(best)) actions.push({ label: 'Open Under Review (8)', primary: true, fn: function () { toggleChat(false); jumpToPublications('', 'under-review'); } });
         else if (/publications|citations|h-index/i.test(best)) actions.push({ label: 'Browse Publications', fn: function () { toggleChat(false); scrollToSection('publications'); } });
-        else if (/cv/i.test(best)) actions.push({ label: 'Open Contact & CV', fn: function () { toggleChat(false); scrollToSection('contact'); } });
+        else if (/cv/i.test(best)) actions.push({ label: 'Open Contact', fn: function () { toggleChat(false); scrollToSection('contact'); } });
         return { text: best, actions: actions };
       }
       return {
-        text: "I don't have that exact information. Try asking about publications, under review, 2027 paper, h-index, research focus, skills, awards, or contact details — or download the full CV.",
-        actions: [{ label: 'Download CV', primary: true, fn: function () {
-          var a = document.createElement('a');
-          a.href = 'CV%20ASHOKKUMAR%20KUMARAVEL.pdf';
-          a.download = 'CV ASHOKKUMAR KUMARAVEL.pdf';
-          document.body.appendChild(a); a.click(); document.body.removeChild(a);
-        } }]
+        text: "I don't have that exact information. Try asking about publications, under review, 2027 paper, h-index, research focus, skills, awards, or contact details.",
+        actions: [{ label: 'Open Contact Section', primary: true, fn: function () { toggleChat(false); scrollToSection('contact'); } }]
       };
     }
 

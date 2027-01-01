@@ -22,9 +22,13 @@ test('uses the verified Google Scholar snapshot for headline metrics', () => {
   assert.equal(data.scholarSnapshot.citations, data.personal.stats.citations);
 });
 
-test('includes the newly updated CV PDF, download links, and latest 2027 accepted paper', () => {
-  assert.ok(fs.existsSync('CV ASHOKKUMAR KUMARAVEL.pdf'));
-  assert.match(html, /CV%20ASHOKKUMAR%20KUMARAVEL\.pdf/);
+test('removes CV download, phone number, and patent copy option while keeping the latest 2027 CV data', () => {
+  assert.doesNotMatch(html, /CV%20ASHOKKUMAR%20KUMARAVEL/i);
+  assert.doesNotMatch(appSource, /CV%20ASHOKKUMAR%20KUMARAVEL/i);
+  assert.doesNotMatch(html, /Download CV/i);
+  assert.doesNotMatch(html, /8438330863|tel:\+918438330863/i);
+  assert.equal(data.personal.phone, undefined);
+  assert.doesNotMatch(appSource, /Copy Application No/);
   assert.match(html, /Verified 1 Jan 2027/);
   assert.equal(data.publications.length, 13);
   const latest = data.publications.find((item) => item.year === 2027);
