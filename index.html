@@ -16,6 +16,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <div class="progress-bar" id="progress-bar"></div>
   <header class="header" id="header">
     <div class="container header__inner">
@@ -32,15 +33,23 @@
         <a href="#scholar-impact" class="header__link">Scholar Impact</a>
         <a href="#experience" class="header__link">Experience</a>
         <a href="#skills" class="header__link">Skills</a>
+        <a href="#scholarly" class="header__link">Scholarly</a>
         <a href="#contact" class="header__link">Contact</a>
       </nav>
-      <button class="header__toggle" id="header-toggle" type="button" aria-label="Menu" aria-controls="header-nav" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="header__actions">
+        <button class="header__search-btn" id="command-trigger" type="button" aria-label="Quick search and navigation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="header__search-label">Search</span>
+          <kbd class="header__kbd">Ctrl K</kbd>
+        </button>
+        <button class="header__toggle" id="header-toggle" type="button" aria-label="Menu" aria-controls="header-nav" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <section class="hero" id="hero">
       <div class="container hero__grid">
         <div class="hero__image-wrap">
@@ -57,9 +66,15 @@
           <p class="hero__role">Assistant Professor <span>SR University, Warangal</span></p>
           <h1 class="hero__name">Dr. Ashokkumar<br>Kumaravel</h1>
           <p class="hero__desc">Biotechnology and microbiology researcher translating engineered microbes into sustainable metal recovery, biomaterials, and environmental remediation platforms.</p>
+          <button class="hero__update" id="hero-latest-update" type="button">
+            <span class="hero__update-dot" aria-hidden="true"></span>
+            <span class="hero__update-text"><strong>New in 2027:</strong> <em>Ogataea polymorpha</em> L-serine paper accepted &bull; 8 manuscripts under review</span>
+            <span class="hero__update-arrow" aria-hidden="true">&rarr;</span>
+          </button>
           <div class="hero__stats" id="hero-stats"></div>
           <div class="hero__actions">
-            <a href="mailto:bioashok00793@gmail.com" class="btn btn--primary">Email</a>
+            <a href="CV%20ASHOKKUMAR%20KUMARAVEL.pdf" download class="btn btn--primary">Download CV</a>
+            <a href="mailto:bioashok00793@gmail.com" class="btn btn--outline">Email</a>
             <a href="https://scholar.google.com/citations?hl=en&amp;user=nnrKxBMAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" target="_blank" rel="noopener noreferrer" class="btn btn--outline">Google Scholar</a>
             <a href="https://orcid.org/0000-0002-3669-4986" target="_blank" rel="noopener noreferrer" class="btn btn--outline">ORCID</a>
             <a href="https://www.linkedin.com/in/ashokkumar-kumeravel" target="_blank" rel="noopener noreferrer" class="btn btn--outline">LinkedIn</a>
@@ -87,6 +102,22 @@
           </div>
         </div>
         <div class="research-grid" id="research-grid"></div>
+        <div class="research-network" id="research-network">
+          <div class="research-network__head">
+            <div>
+              <span class="research-network__eyebrow">Interactive knowledge map</span>
+              <h3>How nine research capabilities connect</h3>
+            </div>
+            <div class="research-network__controls">
+              <button class="network-reset" id="network-reset" type="button">Reset focus</button>
+              <span class="research-network__hint">Click any node to explore linked publications</span>
+            </div>
+          </div>
+          <div class="research-network__layout">
+            <div class="research-network__canvas" id="research-network-canvas" role="img" aria-label="Interactive network of research expertise areas"></div>
+            <aside class="research-network__panel" id="research-network-panel" aria-live="polite"></aside>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -106,16 +137,30 @@
             </div>
             <div class="publication-studio__stats" id="publication-stats"></div>
           </div>
+          <div class="pub-scope-bar">
+            <div class="pub-scope-tabs" id="pub-scope-tabs" role="tablist" aria-label="Publication scope">
+              <button class="pub-tab is-active" type="button" role="tab" aria-selected="true" data-pub-scope="published">Published <span class="pub-tab__count" id="pub-tab-count-published">13</span></button>
+              <button class="pub-tab" type="button" role="tab" aria-selected="false" data-pub-scope="q1">Q1 Journals <span class="pub-tab__count" id="pub-tab-count-q1">8</span></button>
+              <button class="pub-tab" type="button" role="tab" aria-selected="false" data-pub-scope="under-review">Under Review <span class="pub-tab__count" id="pub-tab-count-review">8</span></button>
+            </div>
+            <div class="pub-year-chart" id="pub-year-chart" aria-label="Publications by year (click to filter)"></div>
+          </div>
           <div class="pub-controls" id="pub-controls">
             <div class="pub-controls__row">
-              <input type="search" id="pub-search" placeholder="Search by title, journal, or keyword..." aria-label="Search publications" autocomplete="off">
+              <input type="search" id="pub-search" placeholder="Search by title, journal, author, or keyword..." aria-label="Search publications" autocomplete="off">
               <select id="pub-filter" aria-label="Filter publications by topic"><option value="all">All Topics</option></select>
+              <select id="pub-year" aria-label="Filter publications by year"><option value="all">All Years</option></select>
               <select id="pub-sort" aria-label="Sort publications">
                 <option value="year">Sort: Year</option>
                 <option value="citations">Sort: Citations</option>
                 <option value="impact">Sort: Impact Factor</option>
               </select>
+              <div class="pub-view-toggle" role="group" aria-label="Publication view mode">
+                <button class="pub-view-btn is-active" id="pub-view-cards" type="button" aria-pressed="true">Cards</button>
+                <button class="pub-view-btn" id="pub-view-compact" type="button" aria-pressed="false">Compact</button>
+              </div>
             </div>
+            <div class="pub-quick-tags" id="pub-quick-tags" aria-label="Quick topic chips"></div>
             <div class="pub-controls__info">
               <span id="pub-count">Loading...</span>
               <button class="btn-text" id="pub-reset" type="button">Reset Filters</button>
@@ -140,7 +185,12 @@
             <p>Headline metrics come from the public Google Scholar profile; publication-level bars are a separate portfolio view.</p>
             <div class="impact-summary__source-row">
               <a id="impact-source-link" href="https://scholar.google.com/citations?hl=en&amp;user=nnrKxBMAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" target="_blank" rel="noopener noreferrer" data-scholar-source="Google Scholar">Google Scholar profile</a>
-              <span data-scholar-verified>Verified 24 Sep 2026</span>
+              <span data-scholar-verified>Verified 1 Jan 2027</span>
+            </div>
+            <div class="impact-profiles-row">
+              <a href="https://scholar.google.com/citations?hl=en&amp;user=nnrKxBMAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" target="_blank" rel="noopener noreferrer" class="impact-profile-pill">Google Scholar &nearr;</a>
+              <a href="https://orcid.org/0000-0002-3669-4986" target="_blank" rel="noopener noreferrer" class="impact-profile-pill">ORCID &nearr;</a>
+              <a href="https://www.scopus.com/authid/detail.uri?authorId=57515216700" target="_blank" rel="noopener noreferrer" class="impact-profile-pill">Scopus &nearr;</a>
             </div>
             <div class="impact-summary__metrics" id="impact-metrics"></div>
             <button class="btn btn--outline impact-copy" id="impact-copy" type="button">Copy profile summary</button>
@@ -155,6 +205,13 @@
               <span class="impact-card__hint">Top cited works</span>
             </div>
             <div class="impact-list" id="impact-list" role="list" aria-label="Top cited publications"></div>
+            <div class="impact-chart-block">
+              <div class="impact-chart-block__head">
+                <span>Portfolio citation distribution</span>
+                <span class="impact-chart-block__hint">Click a bar to open work</span>
+              </div>
+              <div class="impact-chart" id="impact-chart"></div>
+            </div>
             <p class="impact-note">Publication-level citation counts are a portfolio snapshot and may differ from Scholar totals.</p>
           </div>
         </div>
@@ -198,6 +255,10 @@
           <button class="journey-filter" data-journey-filter="research" type="button" aria-pressed="false">Research</button>
           <button class="journey-filter" data-journey-filter="teaching" type="button" aria-pressed="false">Teaching</button>
           <button class="journey-filter" data-journey-filter="academic" type="button" aria-pressed="false">Academic</button>
+          <select class="journey-sort" id="journey-sort" aria-label="Sort journey entries">
+            <option value="default">Order: Career progression</option>
+            <option value="chrono">Order: Early &rarr; recent</option>
+          </select>
           <span class="journey-count" id="journey-count" aria-live="polite">8 entries shown</span>
         </div>
         <div class="journey-board" id="journey-board" role="region" aria-label="Professional and academic journey entries"></div>
@@ -228,6 +289,20 @@
             </div>
             <div class="proficiency-bars" id="proficiency-bars"></div>
           </div>
+        </div>
+        <div class="skills-toolbar">
+          <div class="skills-toolbar__search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="skills-search" placeholder="Filter 26+ techniques, instruments, software, or methods..." aria-label="Filter technical skills" autocomplete="off">
+          </div>
+          <div class="skills-toolbar__domains" id="skills-domain-pills" role="group" aria-label="Filter skill domains">
+            <button class="skills-pill is-active" type="button" data-skill-domain="all">All Domains</button>
+            <button class="skills-pill" type="button" data-skill-domain="molecular">Molecular Biology</button>
+            <button class="skills-pill" type="button" data-skill-domain="material">Nanomaterials</button>
+            <button class="skills-pill" type="button" data-skill-domain="analytical">Analytical</button>
+            <button class="skills-pill" type="button" data-skill-domain="computational">Computational</button>
+          </div>
+          <span class="skills-toolbar__count" id="skills-match-count" aria-live="polite"></span>
         </div>
         <div class="skills-grid" id="skills-grid"></div>
       </div>
@@ -291,6 +366,16 @@
                   </div>
                   <span class="scholarly-panel__count" id="conference-count"></span>
                 </div>
+                <div class="scholarly-filter-bar" id="conf-controls">
+                  <input type="search" id="conf-search" placeholder="Filter proceedings by title, author, or venue..." aria-label="Filter conference proceedings" autocomplete="off">
+                  <div class="scholarly-filter-chips" id="conf-year-chips" role="group" aria-label="Filter proceedings by year">
+                    <button class="conf-chip is-active" type="button" data-conf-year="all">All</button>
+                    <button class="conf-chip" type="button" data-conf-year="2025">2025</button>
+                    <button class="conf-chip" type="button" data-conf-year="2023">2023</button>
+                    <button class="conf-chip" type="button" data-conf-year="2022">2022</button>
+                    <button class="conf-chip" type="button" data-conf-year="2021">2021</button>
+                  </div>
+                </div>
                 <div class="scholarly-accordion" id="conferences-list"></div>
               </section>
               <section class="scholarly-panel scholarly-panel--chapters" id="scholarly-chapters">
@@ -329,6 +414,11 @@
             <p class="section__subtitle">Open to research collaborations, academic discussions, and partnership opportunities in microbial engineering and sustainable biotechnology.</p>
           </div>
           <div class="contact__links">
+            <a href="CV%20ASHOKKUMAR%20KUMARAVEL.pdf" download class="contact__link">
+              <span class="contact__link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg></span>
+              <span class="contact__link-label">Curriculum Vitae</span>
+              <span class="contact__link-value">Download CV (PDF)</span>
+            </a>
             <a href="mailto:bioashok00793@gmail.com" class="contact__link">
               <span class="contact__link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4l-10 8L2 4"/></svg></span>
               <span class="contact__link-label">Email</span>
@@ -361,6 +451,30 @@
             </a>
           </div>
         </div>
+        <div class="contact-composer" id="contact-composer">
+          <div class="contact-composer__intro">
+            <span class="contact-composer__eyebrow">Direct inquiry builder</span>
+            <h3>Start a collaboration or academic inquiry</h3>
+            <p>Select a topic and draft a quick note — send a structured email directly to Dr. Ashokkumar.</p>
+          </div>
+          <form class="contact-composer__form" id="composer-form">
+            <div class="contact-composer__types" id="composer-types" role="group" aria-label="Inquiry type">
+              <button type="button" class="composer-type is-active" data-inquiry-type="Research Collaboration">Research Collaboration</button>
+              <button type="button" class="composer-type" data-inquiry-type="Invited Talk / Seminar">Invited Talk / Seminar</button>
+              <button type="button" class="composer-type" data-inquiry-type="Student Mentorship">Student Mentorship</button>
+              <button type="button" class="composer-type" data-inquiry-type="General Inquiry">General Inquiry</button>
+            </div>
+            <div class="contact-composer__fields">
+              <input type="text" id="composer-name" placeholder="Your name / institution" aria-label="Your name or institution" autocomplete="name">
+              <textarea id="composer-message" rows="3" placeholder="Briefly outline your research idea, seminar topic, or question..." aria-label="Your message"></textarea>
+            </div>
+            <div class="contact-composer__actions">
+              <button type="submit" class="btn btn--primary">Compose Email</button>
+              <button type="button" class="btn btn--outline" id="composer-copy">Copy Draft</button>
+              <span class="contact-composer__status" id="composer-status" aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
       </div>
     </section>
   </main>
@@ -368,12 +482,34 @@
   <footer class="footer">
     <div class="container footer__inner">
       <div class="footer__left">
-        <p>&copy; 2026 Dr. Ashokkumar Kumaravel</p>
-        <span class="footer__tagline">Engineering microbes for a cleaner tomorrow</span>
+        <p>&copy; 2027 Dr. Ashokkumar Kumaravel</p>
+        <span class="footer__tagline">Engineering microbes for a cleaner tomorrow &bull; Google Scholar: 202 citations, h-index 8, 13 publications, 8 under review</span>
       </div>
-      <a href="#hero" class="footer__top">Back to top &uarr;</a>
+      <div class="footer__nav" aria-label="Footer navigation">
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#scholarly">Scholarly</a>
+        <a href="#contact">Contact</a>
+        <a href="#hero" class="footer__top">Back to top &uarr;</a>
+      </div>
     </div>
   </footer>
+
+  <dialog class="command-dialog" id="command-dialog" aria-label="Quick search and navigation">
+    <div class="command-dialog__shell">
+      <div class="command-dialog__input-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="command-input" placeholder="Jump to section, search publications, or run an action..." aria-label="Search site and publications" autocomplete="off">
+        <kbd>Esc</kbd>
+      </div>
+      <div class="command-dialog__results" id="command-results" role="listbox" aria-label="Search results"></div>
+      <div class="command-dialog__footer">
+        <span><kbd>&uarr;</kbd> <kbd>&darr;</kbd> Navigate</span>
+        <span><kbd>&crarr;</kbd> Open</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </dialog>
 
   <dialog class="dialog" id="pub-dialog">
     <div class="dialog__shell">
@@ -400,12 +536,22 @@
   <div class="chat-panel" id="chat-panel">
     <div class="chat-panel__header">
       <span class="chat-panel__title">Ask Dr. Ashokkumar</span>
-      <button class="chat-panel__close" id="chat-close" type="button" aria-label="Close chat">&times;</button>
+      <div class="chat-panel__header-actions">
+        <button class="chat-panel__clear" id="chat-clear" type="button" title="Clear chat" aria-label="Clear chat">Reset</button>
+        <button class="chat-panel__close" id="chat-close" type="button" aria-label="Close chat">&times;</button>
+      </div>
     </div>
     <div class="chat-panel__messages" id="chat-messages">
       <div class="chat-msg chat-msg--bot">
-        <span>Hello! I'm Dr. Ashokkumar's virtual assistant. Ask me about his research, publications, skills, or anything from his CV.</span>
+        <span>Hello! I'm Dr. Ashokkumar's research assistant. Ask me about his publications, under-review manuscripts, research focus, skills, awards, or download his CV.</span>
       </div>
+    </div>
+    <div class="chat-panel__suggestions" id="chat-suggestions" aria-label="Suggested questions">
+      <button type="button" class="chat-chip" data-chat-prompt="Show top cited papers">Top cited papers</button>
+      <button type="button" class="chat-chip" data-chat-prompt="What is new in 2027">2027 publication</button>
+      <button type="button" class="chat-chip" data-chat-prompt="What is under review">Under review (8)</button>
+      <button type="button" class="chat-chip" data-chat-prompt="What is your h-index">h-index &amp; metrics</button>
+      <button type="button" class="chat-chip" data-chat-prompt="Download CV">Download CV</button>
     </div>
     <div class="chat-panel__input-wrap">
       <input type="text" id="chat-input" placeholder="Ask something..." autocomplete="off">
@@ -414,6 +560,8 @@
       </button>
     </div>
   </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
 
   <script src="data.js"></script>
   <script src="app.js"></script>

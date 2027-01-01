@@ -13,13 +13,31 @@ const data = context.__resumeData;
 const html = fs.readFileSync('index.html', 'utf8');
 
 test('uses the verified Google Scholar snapshot for headline metrics', () => {
-  assert.equal(data.personal.stats.citations, 185);
-  assert.equal(data.personal.stats.hIndex, 7);
-  assert.equal(data.personal.stats.i10Index, 5);
-  assert.equal(data.personal.stats.totalPublications, 12);
+  assert.equal(data.personal.stats.citations, 202);
+  assert.equal(data.personal.stats.hIndex, 8);
+  assert.equal(data.personal.stats.i10Index, 6);
+  assert.equal(data.personal.stats.totalPublications, 13);
   assert.equal(data.scholarSnapshot.source, 'Google Scholar');
-  assert.equal(data.scholarSnapshot.verifiedOn, '2026-09-24');
+  assert.equal(data.scholarSnapshot.verifiedOn, '2027-01-01');
   assert.equal(data.scholarSnapshot.citations, data.personal.stats.citations);
+});
+
+test('includes the newly updated CV PDF, download links, and latest 2027 accepted paper', () => {
+  assert.ok(fs.existsSync('CV ASHOKKUMAR KUMARAVEL.pdf'));
+  assert.match(html, /CV%20ASHOKKUMAR%20KUMARAVEL\.pdf/);
+  assert.match(html, /Verified 1 Jan 2027/);
+  assert.equal(data.publications.length, 13);
+  const latest = data.publications.find((item) => item.year === 2027);
+  assert.ok(latest);
+  assert.equal(latest.journal, 'Bioprocess and Biosystems Engineering');
+  assert.equal(latest.status, 'Accepted');
+  assert.equal(latest.impactFactor, '4.3');
+  assert.equal(latest.quartile, 'Q2');
+  assert.equal(data.underReview.length, 8);
+  assert.ok(data.underReview.some((item) => item.journal === 'Coordination Chemistry Reviews'));
+  assert.ok(data.underReview.some((item) => item.journal === 'Journal of Clinical Lipidology'));
+  assert.equal(data.bookChapters.length, 3);
+  assert.ok(data.bookChapters.every((item) => item.status === 'Published'));
 });
 
 test('provides an evidence-labelled interactive impact section', () => {

@@ -9,20 +9,20 @@ const RESUME_DATA = {
     linkedin: "https://www.linkedin.com/in/ashokkumar-kumeravel",
     scopusId: "57515216700",
     stats: {
-      citations: 185,
-      hIndex: 7,
-      i10Index: 5,
-      totalPublications: 12
+      citations: 202,
+      hIndex: 8,
+      i10Index: 6,
+      totalPublications: 13
     },
     summary: "Biotechnology and Microbiology Expert with a focus on molecular biology, metabolic engineering, and nanomaterials. Delivered sustainable technologies through research initiatives in wastewater treatment, environmental management, and biomaterial innovation."
   },
 
   scholarSnapshot: {
     source: "Google Scholar",
-    verifiedOn: "2026-09-24",
-    citations: 185,
-    hIndex: 7,
-    i10Index: 5,
+    verifiedOn: "2027-01-01",
+    citations: 202,
+    hIndex: 8,
+    i10Index: 6,
     profileUrl: "https://scholar.google.com/citations?hl=en&user=nnrKxBMAAAAJ&view_op=list_works&sortby=pubdate",
     note: "Public Scholar profile snapshot; citation totals can change over time."
   },
@@ -61,35 +61,57 @@ const RESUME_DATA = {
       organization: "School of Science and Humanities, Department of Basic Science (Biotechnology), SR University",
       location: "Warangal, India",
       period: "Jul 20, 2026 - Present",
-      details: "Appointed as Assistant Professor in the Department of Basic Science (Biotechnology), School of Science and Humanities at SR University, Warangal. Responsible for teaching and research in biotechnology and allied life sciences."
+      details: "Appointed as Assistant Professor in the Department of Basic Science (Biotechnology), School of Science and Humanities at SR University, Warangal. Responsible for teaching and research in biotechnology and allied life sciences.",
+      highlights: [
+        "Department of Basic Science (Biotechnology), School of Science and Humanities",
+        "Leading biotechnology teaching and translational research in metabolic engineering and bio-nanomaterials",
+        "13 SCI/ESCI indexed publications and 8 manuscripts under review across Q1/Q2 journals"
+      ]
     },
     {
       role: "Adjunct Professor",
-      organization: "Academy of Maritime Education and Training (AMET) Deemed to be University",
-      location: "Chennai, Tamil Nadu, India",
+      organization: "Centre for Research and Innovation, Academy of Maritime Education and Training (AMET) Deemed to be University",
+      location: "Kanathur, Chennai, Tamil Nadu, India",
       period: "Dec 19, 2025 - Present",
-      details: "Concurrently delivering lectures and mentoring student projects at the Centre for Research and Innovation, focusing on marine biotechnology, eco-friendly nanomaterials, and environmental microbiology."
+      details: "Concurrently delivering lectures and mentoring student projects at the Centre for Research and Innovation, focusing on marine biotechnology, eco-friendly nanomaterials, and environmental microbiology.",
+      highlights: [
+        "Centre for Research and Innovation, Kanathur, Chennai",
+        "Mentoring student research in marine biotechnology, nanomaterials, and environmental microbiology"
+      ]
     },
     {
       role: "Post-Doctoral Researcher",
       organization: "Ulsan National Institute of Science and Technology (UNIST)",
       location: "Ulsan, South Korea",
       period: "Aug 2025 - Feb 2026",
-      details: "Conducted a national project focused on engineering Pseudomonas denitrificans for efficient biosynthesis of Poly(3-hydroxypropionate) from glycerol and gluconate, contributing to sustainable biopolymer production."
+      details: "Conducted a national project focused on engineering Pseudomonas denitrificans for efficient biosynthesis of Poly(3-hydroxypropionate) from glycerol and gluconate, contributing to sustainable biopolymer production.",
+      highlights: [
+        "National biopolymer project engineering Pseudomonas denitrificans",
+        "Efficient biosynthesis of Poly(3-hydroxypropionate) from glycerol and gluconate"
+      ]
     },
     {
       role: "Research Fellow",
       organization: "National Taiwan University (NTU)",
       location: "Taipei, Taiwan",
       period: "Nov 2024 - Feb 2025",
-      details: "Transformed agricultural waste (peanut shell powder) into high-performance Bacterial Cellulose (BC) membranes for sustainable packaging. Designed chemical and enzymatic pretreatment strategies yielding ~40% increase in BC tensile strength. Delivered ~15 hours of lectures on biomaterials and modifications during research fellowship at NTU."
+      details: "Transformed agricultural waste (peanut shell powder) into enhanced Bacterial Cellulose (BC) for packaging applications. Through chemical and enzymatic modifications, achieved ~40% improvement in tensile strength and mechanical properties of BC, demonstrating commercial viability. Delivered 3 months (Nov 2024 – Feb 2025) of lectures on biomaterials, modifications, and applications during the research fellowship at NTU.",
+      highlights: [
+        "Valorized peanut shell waste into enhanced Bacterial Cellulose (BC) for sustainable packaging",
+        "Achieved ~40% improvement in tensile strength and mechanical properties via chemical/enzymatic modification",
+        "Delivered 3 months (Nov 2024 – Feb 2025) of lectures on biomaterials, modifications, and applications"
+      ]
     },
     {
       role: "Ph.D. Researcher & Teaching Assistant",
       organization: "University of Ulsan",
       location: "Ulsan, South Korea",
-      period: "Mar 2021 - Feb 2023",
-      details: "Two years as a Teaching Assistant during PhD (Biotechnology, Biochemistry, Molecular Biology, Genetics)."
+      period: "2020 - 2022",
+      details: "Two years (2020–2022) as a Teaching Assistant during Ph.D. (Biotechnology, Biochemistry, Molecular Biology, Genetics). Doctoral research (Mar 2019 – Feb 2024) developed a microbial cell surface display (MCSD) system in E. coli for cobalt removal from water and synthesis of cobalt oxide nanoparticles.",
+      highlights: [
+        "2 years Teaching Assistant (2020–2022): Biotechnology, Biochemistry, Molecular Biology, Genetics",
+        "Doctoral research (Mar 2019 – Feb 2024): E. coli MCSD system for cobalt recovery and Co₃O₄ nanoparticle synthesis"
+      ]
     }
   ],
 
@@ -161,13 +183,63 @@ const RESUME_DATA = {
     "Cancer Therapy", "Microbiology", "Synthetic Biology", "Cell-Surface Display", "Protein Scaffold"
   ],
 
+  researchLinks: {
+    "Bioremediation": {
+      summary: "Selective heavy-metal recovery from industrial effluents using peptide-displaying microbes and circular biomass valorization.",
+      keywords: ["Cobalt & nickel recovery", "Battery & industrial wastewater", "Whole-cell biocatalysis"],
+      tags: ["Bioremediation", "Wastewater", "Cobalt", "Nickel Recovery"]
+    },
+    "Nanomaterials": {
+      summary: "Green, chemical, and microbial synthesis of metal-oxide nanoparticles engineered for photocatalysis and biomedical applications.",
+      keywords: ["Co₃O₄ & NiO NPs", "Silver nanoparticles", "Photocatalytic drug/dye removal"],
+      tags: ["Nanoparticles", "Nanomaterials", "Cobalt Oxide", "Silver Nanoparticles"]
+    },
+    "Metabolic Eng": {
+      summary: "Systems metabolic engineering of bacterial and yeast hosts for L-serine, succinic acid, itaconic acid, putrescine, and P3HP.",
+      keywords: ["Ogataea polymorpha", "Corynebacterium glutamicum", "Pseudomonas denitrificans"],
+      tags: ["Metabolic Engineering", "L-serine", "Yeast Engineering", "Biorefinery"]
+    },
+    "Analytical Tech": {
+      summary: "Comprehensive structural, elemental, and spectroscopic validation across nanomaterials and bioprocess streams.",
+      keywords: ["ICP-OES, XRD, XPS", "TEM & FE-SEM", "FTIR, Raman, HPLC, GC-MS"],
+      tags: ["Nanomaterials", "Wastewater", "Biomaterials"]
+    },
+    "Cancer Therapy": {
+      summary: "Biogenic cobalt oxide nanoparticles exhibiting cytotoxicity toward cancer cells for translational nanomedicine.",
+      keywords: ["Co₃O₄ cytotoxicity", "Anticancer nanomaterials"],
+      tags: ["Anticancer", "Cobalt Oxide", "Cytotoxicity"]
+    },
+    "Microbiology": {
+      summary: "Engineering diverse microbial chassis including E. coli, Pseudomonas, Corynebacterium, and thermotolerant yeasts.",
+      keywords: ["Host chassis design", "High-density fermentation", "Bioreactor operation"],
+      tags: ["Biocatalysis", "Bioprocess Engineering", "Microbiology"]
+    },
+    "Synthetic Biology": {
+      summary: "Synthetic protein scaffolds, pathway compartmentalization, and CRISPR/Cas9 editing for balanced metabolic flux.",
+      keywords: ["CRISPR/Cas9", "Pathway scaffolds", "Dynamic regulation"],
+      tags: ["Synthetic Biology", "Protein Scaffold", "Metabolic Engineering"]
+    },
+    "Cell-Surface Display": {
+      summary: "Outer-membrane anchor systems (OmpC, YiaT) presenting functional peptides and enzymes on living E. coli surfaces.",
+      keywords: ["OmpC & YiaT anchors", "Surface-displayed peptides & GadB"],
+      tags: ["Cell-Surface Display", "Whole-Cell Biocatalyst", "Nickel Recovery", "Cobalt"]
+    },
+    "Protein Scaffold": {
+      summary: "Co-localizing sequential pathway enzymes on synthetic scaffolds to channel intermediates and overcome bottlenecks.",
+      keywords: ["SH3/PDZ/GBD scaffolds", "SerB/EamA colocalization"],
+      tags: ["Protein Scaffold", "Metabolic Engineering", "Synthetic Biology"]
+    }
+  },
+
   chatQA: [
     { q: ["what is your research about", "tell me about your research", "what do you research", "research focus"], a: "My research focuses on microbial cell surface display engineering, metabolic pathway design, and green synthesis of functional nanoparticles. I work on bioremediation of heavy metals, sustainable biopolymer production, and photocatalytic degradation of environmental pollutants." },
     { q: ["what is your phd about", "phd topic", "phd research", "doctoral research"], a: "My PhD at the University of Ulsan specialized in microbial cell surface display (MCSD), metabolic pathway engineering, and green synthesis of functional metal nanoparticles for bioremediation and cancer therapies. I achieved a 94% grade under Prof. Dr. Soon Ho Hong." },
     { q: ["where did you do your postdoc", "postdoc", "post doctoral", "unist"], a: "I completed a Post-Doctoral position at UNIST (Ulsan National Institute of Science and Technology) from Aug 2025 to Feb 2026, where I engineered Pseudomonas denitrificans for efficient biosynthesis of Poly(3-hydroxypropionate) from glycerol and gluconate." },
-    { q: ["publications", "papers", "articles", "how many papers"], a: "I have 12 peer-reviewed publications with 185 citations, an h-index of 7, and an i10-index of 5. My work spans bioremediation, nanoparticle synthesis, metabolic engineering, and biomaterials." },
-    { q: ["what is your h-index", "h index", "citations"], a: "My h-index is 7 with 185 total citations and an i10-index of 5. Citation data is sourced from Google Scholar." },
-    { q: ["scholar impact", "scholar metrics", "google scholar", "citation snapshot"], a: "The Google Scholar snapshot verified on September 24, 2026 shows 185 citations, an h-index of 7, and an i10-index of 5. The portfolio links directly to the public profile so the latest metrics remain transparent." },
+    { q: ["publications", "papers", "articles", "how many papers"], a: "I have 13 peer-reviewed publications with 202 citations, an h-index of 8, and an i10-index of 6. My work spans bioremediation, nanoparticle synthesis, metabolic engineering, and biomaterials." },
+    { q: ["what is your h-index", "h index", "citations"], a: "My h-index is 8 with 202 total citations and an i10-index of 6. Citation data is sourced from Google Scholar." },
+    { q: ["scholar impact", "scholar metrics", "google scholar", "citation snapshot"], a: "The Google Scholar snapshot verified on January 1, 2027 shows 202 citations, an h-index of 8, and an i10-index of 6. The portfolio links directly to the public profile so the latest metrics remain transparent." },
+    { q: ["cv", "resume", "curriculum vitae", "download cv"], a: "You can download Dr. Ashokkumar's updated CV directly from the website using the Download CV button in the hero or contact section." },
+    { q: ["under review", "submitted", "manuscripts in review", "pending papers"], a: "There are currently 8 manuscripts under review in high-impact journals, including Coordination Chemistry Reviews (IF 25.6, Q1), Journal of Clinical Lipidology (IF 6.9, Q1), ACS Synthetic Biology (Q1), Journal of Polymers and the Environment (Q1), Bioorganic Chemistry (Q1), World Journal of Microbiology and Biotechnology (Q1), Enzyme and Microbial Technology (Q2), and Journal of Microbiological Methods (Q3)." },
     { q: ["skills", "techniques", "what can you do", "expertise", "laboratory"], a: "I specialize in molecular cloning, metabolic engineering, microbial cell culture, nanoparticle synthesis (green/chemical/microbial), ICP-OES, XRD, FTIR, TEM, SEM, XPS, HPLC, GC-MS, Python/R programming, molecular docking, and BIOVIA Materials Studio for molecular modeling and simulation." },
     { q: ["patent", "invention", "intellectual property"], a: "I hold a South Korean patent for 'Synthesis of cobalt oxide nanoparticles by recombinant microorganisms with modified cell surface and their use' (Application No: 10-2023-0122295)." },
     { q: ["awards", "scholarships", "grants", "fellowship"], a: "I received the Taiwan Postdoctoral Fellowship (NSTC), Brain Korea 21 (BK21) National Scholarship, and the Low Carbon Green Energy Project Scholarship from the City of Ulsan." },
@@ -236,32 +308,60 @@ const RESUME_DATA = {
 
   underReview: [
     {
-      title: "Electrospun Polymeric Biomaterials: From Fundamental Design to Advanced Biomedical Applications",
-      authors: "Chandran, L., Kumaravel, A., Yohan, R. K., Tota, J., Jagannathan, M., Ben Moussa, S., Alzahrani, A.",
-      journal: "Advanced Industrial and Engineering Polymer Research",
-      impactFactor: "12.0",
+      title: "Earth-Abundant Ligand-to-Metal Charge Transfer Photosensitizers Beyond Noble Metals",
+      authors: "Ashokkumar Kumaravel, Saranya Shanmugasundaram, Kaliannan Durairaj, Prasad Shanmughan, Likha Chandran, Gopalakrishnan Kesavaperumal",
+      journal: "Coordination Chemistry Reviews",
+      impactFactor: "25.6",
       status: "Under Review (Q1)"
     },
     {
-      title: "Valorization of Peanut Shell Waste into High-Performance Bacterial Cellulose: Comparative Evaluation of Pretreatment Strategies and Process Integration",
-      authors: "Ashokkumar Kumaravel, Sathiyamoorthy Padmanaban, Saranya Shanmugasundaram, Likha Chandran",
-      journal: "International Journal of Biological Macromolecules",
-      impactFactor: "8.7",
+      title: "Beyond LDL-cholesterol: species-resolved plasma lipidome signatures of 112 druggable lipid genes from a remote-access Mendelian randomization study",
+      authors: "Ashokkumar Kumaravel, Saranya Shanmugasundaram, Kaliannan Durairaj, Prasad Shanmughan, Likha Chandran, Gopalakrishnan Kesavaperumal",
+      journal: "Journal of Clinical Lipidology",
+      impactFactor: "6.9",
       status: "Under Review (Q1)"
     },
     {
-      title: "Phytochemical profiling and multifunctional biodiversity of Acorus calamus: Isolation of Isocaespitol and its antidiabetic and anti-inflammatory potential via in vitro and in silico approaches",
-      authors: "Ashokkumar Kumaravel, Sathiyamoorthy Padmanaban, Saranya Shanmugasundaram, Bharat Bhargawa",
-      journal: "Frontiers in Pharmacology",
-      impactFactor: "4.8",
+      title: "Engineering Kluyveromyces marxianus for high-titer succinic acid production at elevated temperature and low pH from sugarcane bagasse hemicellulose hydrolysate and crude biodiesel glycerol",
+      authors: "Ashokkumar Kumaravel, Likha Chandran, Prasad Shanmughan",
+      journal: "World Journal of Microbiology and Biotechnology",
+      impactFactor: "4.7",
       status: "Under Review (Q1)"
     },
     {
-      title: "Development and Evaluation of a Yogurt-Based Functional Formulation Enriched with Glycyrrhiza glabra and Solanum nigrum",
-      authors: "Ashokkumar Kumaravel, Sathiyamoorthy Padmanaban, Saranya Shanmugasundaram, Senthamil Selvi Poongavanam",
-      journal: "Journal of Functional Foods",
-      impactFactor: "4.0",
+      title: "De novo poly(3-hydroxypropionate) production from glycerol in engineered Shimwellia blattae through a balanced coenzyme A-transferase pathway",
+      authors: "Ashokkumar Kumaravel, Prasad Shanmughan, Gopalakrishnan Kesavaperumal",
+      journal: "Journal of Polymers and the Environment",
+      impactFactor: "5.6",
       status: "Under Review (Q1)"
+    },
+    {
+      title: "Integrated Pathway Compartmentalization, Aconitase Engineering, and Dynamic Lipid Regulation Enable High-Rate Itaconic Acid Production from Unrefined Crude Glycerol in Yarrowia lipolytica",
+      authors: "Ashokkumar Kumaravel, Saranya Shanmugasundaram, Likha Chandran, Prasad Shanmughan",
+      journal: "Bioorganic Chemistry",
+      impactFactor: "5.1",
+      status: "Under Review (Q1)"
+    },
+    {
+      title: "High-titer succinic acid from switchgrass hydrolysate and crude glycerol by engineered Corynebacterium glutamicum",
+      authors: "Firdoz Benazir, Ashokkumar Kumaravel, Saranya Shanmugasundaram, Prasad Shanmughan, Likha Chandran",
+      journal: "ACS Synthetic Biology",
+      impactFactor: "3.9",
+      status: "Under Review (Q1)"
+    },
+    {
+      title: "Putrescine production from L-arabinose by engineered Corynebacterium glutamicum: systems metabolic engineering and bioprocess design",
+      authors: "Ashokkumar Kumaravel, Saranya Shanmugasundaram, Likha Chandran, Prasad Shanmughan",
+      journal: "Enzyme and Microbial Technology",
+      impactFactor: "3.9",
+      status: "Under Review (Q2)"
+    },
+    {
+      title: "Computational methods for bacteriocin discovery: a critical review of genome and metagenome mining, benchmarking deficits and a proposed reporting standard",
+      authors: "Ravithraa B., Ashok Kumar Kumaravel, Prabakar Rajendran, Sruti Murali, Baranika Gunasekaran, Tejasri Lokaiah, Yamunadevi Ramanathan, Muthezhilan Radhakrishnan",
+      journal: "Journal of Microbiological Methods",
+      impactFactor: "2.5",
+      status: "Under Review (Q3)"
     }
   ],
 
@@ -289,24 +389,6 @@ const RESUME_DATA = {
       firstOnline: "02 July 2026",
       doi: "10.1007/978-1-0716-5504-7_7",
       url: "https://link.springer.com/chapter/10.1007/978-1-0716-5504-7_7"
-    },
-    {
-      title: "The Role of Fusobacterium in Biofilm Development: A Central Bridge to Pathogenesis",
-      authors: "Ashokkumar Kumaravel, Saranya Shanmugasundaram, Likha Chandran, Senthamil Selvi Poongavanam",
-      publisher: "Scopus Indexed",
-      status: "In Progress"
-    },
-    {
-      title: "Hidden Threats: Chemical and Biological Contaminants in water and their adverse impact in human health",
-      authors: "Ashokkumar Kumaravel, Likha Chandran, Saranya Shanmugasundaram",
-      publisher: "Scopus Indexed",
-      status: "In Progress"
-    },
-    {
-      title: "Microplastics and Organic Pollutants: Accumulation, Bioavailability, and Ecological Consequences in Coastal and Estuarine Systems",
-      authors: "Sriya D., Ashokkumar Kumaravel, Saranya Shanmugasundaram",
-      publisher: "Scopus Indexed",
-      status: "In Progress"
     }
   ],
 
@@ -401,6 +483,21 @@ const RESUME_DATA = {
   ],
 
   publications: [
+    {
+      id: "accepted_bbe_2027",
+      title: "Engineering Ogataea polymorpha for high-titer L-serine production at elevated temperature from corncob hemicellulose hydrolysate and crude biodiesel glycerol",
+      year: 2027,
+      status: "Accepted",
+      authors: "Ashokkumar Kumaravel, Prasad Shanmughan, Gopalakrishnan Kesavaperumal",
+      citations: 0,
+      doi: "",
+      journal: "Bioprocess and Biosystems Engineering",
+      abstract: "Accepted manuscript. Microbial L-serine fermentation faces bottlenecks from catabolic degradation, allosteric feedback inhibition, and high cooling costs in mesophilic hosts. This study engineers the thermotolerant yeast Ogataea polymorpha for L-serine production at elevated temperature from non-food feedstocks—corncob hemicellulose hydrolysate and crude biodiesel glycerol—integrating cofactor-balanced pentose assimilation, feedback-resistant L-serine biosynthesis and efflux pathways, and CRISPR/Cas9 disruption of competing pathways.",
+      pdf_url: "",
+      tags: ["Metabolic Engineering", "L-serine", "Yeast Engineering", "Biorefinery"],
+      impactFactor: "4.3",
+      quartile: "Q2"
+    },
     {
       id: "W7147521459",
       title: "Cobalt oxide nanoparticle synthesis by cell surface-engineered recombinant Escherichia coli and the potential application on photocatalytic degradation of norfloxacin",
